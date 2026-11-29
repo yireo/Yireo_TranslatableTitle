@@ -1,0 +1,20 @@
+{
+    "name": "yireo/magento2-translatabletitle-test-fixture",
+    "version": "1.0.0",
+    "description": "Test fixture for Yireo_TranslatableTitle: Adds translations, CMS pages, a product and a plain title page for the Playwright tests. Do not install in production.",
+    "type": "magento2-module",
+    "require": {
+        "yireo/magento2-translatabletitle": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*"
+    },
+    "license": "OSL-3.0",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Yireo\\TranslatableTitleTestFixture\\": ""
+        }
+    }
+}
