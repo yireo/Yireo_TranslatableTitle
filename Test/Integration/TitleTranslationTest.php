@@ -13,6 +13,7 @@ use Magento\Framework\View\Page\Title;
 use Magento\Theme\Block\Html\Title as TitleBlock;
 use Magento\Translation\Model\ResourceModel\StringUtils;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
 /**
  * @magentoDbIsolation enabled
@@ -96,8 +97,8 @@ class TitleTranslationTest extends TestCase
     public function testPhraseTitleIsTranslatedOnce(): void
     {
         $title = $this->createTitle();
-        // @phpstan-ignore argument.type (Magento core passes Phrase objects to set() as well)
-        $title->set(new Phrase('TT Chain Source'));
+        // Title::set() is documented to accept a string only, while Magento core passes Phrase objects as well
+        (new ReflectionMethod($title, 'set'))->invoke($title, new Phrase('TT Chain Source'));
         $this->assertSame('TT Chain Middle', $title->get());
     }
 
