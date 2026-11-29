@@ -3,7 +3,6 @@
 namespace Yireo\TranslatableTitle\Test\Integration;
 
 use Magento\Framework\App\ObjectManager;
-use Magento\Framework\Phrase;
 use Magento\Framework\View\Page\Title as Subject;
 use Magento\TestFramework\Interception\PluginList;
 use PHPUnit\Framework\TestCase;
@@ -51,8 +50,7 @@ class PluginTest extends TestCase
         $title = ObjectManager::getInstance()->create(Subject::class);
         $this->assertInstanceOf(Subject::class, $title);
         $title->set('Foobar');
-        $heading = $title->getShortHeading();
-        $this->assertInstanceOf(Phrase::class, $heading);
-        $this->assertSame('Foobar', $heading->render());
+        $this->assertSame('Foobar', $title->getShortHeading());
+        $this->assertSame('Foobar', $title->get());
     }
 }

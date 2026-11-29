@@ -29,6 +29,10 @@ translated when the title is rendered.
 The plugin is only active in the `frontend` area. Titles that already are a `Phrase` are left untouched, so that they are
 not translated twice. Empty strings and non-string values are left untouched as well.
 
+The page heading (`<h1>`) is translated by the core block `Magento\Theme\Block\Html\Title` itself, depending on the
+setting `design/header/translate_title`. This module therefore returns the original text for the page heading, so that
+the heading is translated only once and the setting is respected.
+
 ## Installation
 To install this extension, use the following command:
 
