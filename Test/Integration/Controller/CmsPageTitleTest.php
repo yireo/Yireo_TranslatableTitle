@@ -4,6 +4,7 @@ namespace Yireo\TranslatableTitle\Test\Integration\Controller;
 
 use Magento\Cms\Test\Fixture\Page as PageFixture;
 use Magento\Framework\App\Cache\Type\Translate as TranslateCache;
+use Magento\Framework\App\Response\Http as HttpResponse;
 use Magento\Framework\DataObject;
 use Magento\Framework\TranslateInterface;
 use Magento\TestFramework\Fixture\DataFixture;
@@ -49,7 +50,7 @@ class CmsPageTitleTest extends AbstractController
     {
         $this->dispatch('cms/page/view/page_id/' . $this->getPageId('page'));
 
-        $body = (string)$this->getResponse()->getBody();
+        $body = $this->getResponseBody();
         $this->assertStringContainsString('<title>TT Translated Title</title>', $body);
     }
 
@@ -62,7 +63,7 @@ class CmsPageTitleTest extends AbstractController
     {
         $this->dispatch('cms/page/view/page_id/' . $this->getPageId('page'));
 
-        $body = (string)$this->getResponse()->getBody();
+        $body = $this->getResponseBody();
         $this->assertStringContainsString('<title>TT Meta Translated</title>', $body);
     }
 
@@ -71,7 +72,7 @@ class CmsPageTitleTest extends AbstractController
     {
         $this->dispatch('cms/page/view/page_id/' . $this->getPageId('page'));
 
-        $body = (string)$this->getResponse()->getBody();
+        $body = $this->getResponseBody();
         $this->assertStringContainsString('<title>TT Untranslated Title</title>', $body);
     }
 
@@ -81,6 +82,14 @@ class CmsPageTitleTest extends AbstractController
         $this->assertInstanceOf(DataObject::class, $page);
 
         return (int)$page->getId();
+    }
+
+    private function getResponseBody(): string
+    {
+        $response = $this->getResponse();
+        $this->assertInstanceOf(HttpResponse::class, $response);
+
+        return (string)$response->getBody();
     }
 
     private function cleanTranslateCache(): void
