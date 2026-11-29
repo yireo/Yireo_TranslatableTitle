@@ -51,6 +51,11 @@ class CreateTestProduct implements DataPatchInterface
         } catch (NoSuchEntityException) {
         }
 
+        $store = $this->storeManager->getDefaultStoreView();
+        if ($store === null) {
+            return;
+        }
+
         /** @var Product $product */
         $product = $this->productFactory->create();
         $product->setTypeId(Type::TYPE_SIMPLE)
@@ -62,7 +67,7 @@ class CreateTestProduct implements DataPatchInterface
             ->setWeight(1)
             ->setStatus(Status::STATUS_ENABLED)
             ->setVisibility(Visibility::VISIBILITY_BOTH)
-            ->setWebsiteIds([(int)$this->storeManager->getDefaultStoreView()->getWebsiteId()])
+            ->setWebsiteIds([(int)$store->getWebsiteId()])
             ->setStockData([
                 'use_config_manage_stock' => 1,
                 'qty' => 100,

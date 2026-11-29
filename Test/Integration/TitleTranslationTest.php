@@ -96,6 +96,7 @@ class TitleTranslationTest extends TestCase
     public function testPhraseTitleIsTranslatedOnce(): void
     {
         $title = $this->createTitle();
+        // @phpstan-ignore argument.type (Magento core passes Phrase objects to set() as well)
         $title->set(new Phrase('TT Chain Source'));
         $this->assertSame('TT Chain Middle', $title->get());
     }
