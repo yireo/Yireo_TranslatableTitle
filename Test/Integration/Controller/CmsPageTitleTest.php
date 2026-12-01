@@ -2,7 +2,6 @@
 
 namespace Yireo\TranslatableTitle\Test\Integration\Controller;
 
-use Magento\Cms\Test\Fixture\Page as PageFixture;
 use Magento\Framework\App\Cache\Type\Translate as TranslateCache;
 use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\App\RequestInterface;
@@ -16,6 +15,7 @@ use Magento\TestFramework\Helper\Bootstrap;
 use Magento\TestFramework\ObjectManager;
 use Magento\Translation\Model\ResourceModel\StringUtils;
 use PHPUnit\Framework\TestCase;
+use Yireo\TranslatableTitle\Test\Integration\Fixture\CmsPage as PageFixture;
 
 /**
  * Dispatches like AbstractController, which is not autoloadable outside of the integration test framework
