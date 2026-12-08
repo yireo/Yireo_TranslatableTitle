@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.3] - 08 December 2026
+### Fixed
+- Page headings are no longer translated twice, and the setting `design/header/translate_title` (Translate Title) is respected again
+
 ## [0.0.2] - 25 November 2026
 ### Fixed
 - Page titles that were already translated are no longer translated a second time
